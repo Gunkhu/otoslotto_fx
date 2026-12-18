@@ -69,7 +69,16 @@ public class LotteryController {
 
     @FXML
     void onClickSaveButton(ActionEvent event) {
-        
+        StringBuffer sb = new StringBuffer();
+        int count = 0;
+        for(Integer number : numberSet){
+            sb.append(number);
+            if(count < numberSet.size()-1){
+                sb.append(":");
+            }
+            count++;
+        }
+        Store.writeNumbers(sb.toString());
     }
 
 }
